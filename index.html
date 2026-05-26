@@ -1,0 +1,2143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lunagle Web Design — あなたの事業に、最適なWebを。</title>
+<meta name="description" content="HP・LP制作はLunagle Web Design。AIワークフローで最短3営業日、洗練されたデザインと成果に直結する設計を。" />
+<meta property="og:title" content="Lunagle Web Design" />
+<meta property="og:description" content="あなたの事業に、最適なWebを。" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0F'/%3E%3Cpath d='M9 8v16h14' stroke='url(%23g)' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='10' r='3' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: {
+            900: '#0A0A0F',
+            850: '#0E0E15',
+            800: '#13131D',
+            700: '#1A1A26',
+            600: '#23232F',
+            500: '#2F2F3D',
+          },
+          accent: {
+            blue: '#3B82F6',
+            violet: '#8B5CF6',
+          },
+        },
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+          display: ['"Inter Tight"', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --bg-2: #0E0E15;
+    --line: rgba(255,255,255,0.06);
+    --line-2: rgba(255,255,255,0.10);
+    --text: #E7E7EE;
+    --muted: #8A8A99;
+    --blue: #3B82F6;
+    --violet: #8B5CF6;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-feature-settings: "palt" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgba(139,92,246,0.35); color:#fff; }
+
+  /* Japanese text balancing — avoid awkward mid-phrase wraps */
+  .jp-pretty {
+    text-wrap: pretty;
+    word-break: auto-phrase;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+  @supports not (word-break: auto-phrase) {
+    .jp-pretty { word-break: keep-all; }
+  }
+
+  /* Brand logo subtle gold glow + slow breathing */
+  .brand-logo {
+    box-shadow: 0 0 0 1px rgba(212,175,90,0.15), 0 8px 28px -10px rgba(212,175,90,0.35);
+    background: radial-gradient(circle at 50% 60%, #1a1410 0%, #0A0A0F 70%);
+  }
+  .brand-logo img { filter: saturate(1.05) contrast(1.02); }
+
+  /* Hero animated grid + orbs */
+  .hero-bg {
+    position: absolute; inset: 0; overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(59,130,246,0.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 10%, rgba(139,92,246,0.18), transparent 60%),
+      linear-gradient(180deg, #0A0A0F 0%, #0B0B14 100%);
+  }
+  .grid-lines {
+    position: absolute; inset: -1px;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+    animation: gridShift 40s linear infinite;
+  }
+  @keyframes gridShift {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 560px 0, 0 560px; }
+  }
+  .orb {
+    position: absolute; border-radius: 9999px; filter: blur(80px); opacity: 0.55;
+    animation: float 14s ease-in-out infinite;
+  }
+  .orb.a { width: 520px; height: 520px; left: -120px; top: 80px; background: radial-gradient(circle, #8B5CF6 0%, transparent 65%); }
+  .orb.b { width: 460px; height: 460px; right: -80px; top: -60px; background: radial-gradient(circle, #3B82F6 0%, transparent 65%); animation-delay: -6s; }
+  .orb.c { width: 360px; height: 360px; left: 40%; top: 60%; background: radial-gradient(circle, #6366F1 0%, transparent 65%); animation-delay: -3s; opacity: 0.35; }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(20px,-30px,0) scale(1.06); }
+  }
+  .noise {
+    position: absolute; inset:0; pointer-events:none; opacity:.04; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Gradient text */
+  .text-grad {
+    background: linear-gradient(100deg, #fff 0%, #fff 40%, #C7B9FF 60%, #7FB1FF 80%, #fff 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 9s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100%{ background-position: 0% 50%; } 50%{ background-position: 100% 50%; } }
+
+  /* Buttons */
+  .btn-primary {
+    position: relative; isolation: isolate;
+    background: linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%);
+    color: #fff;
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s;
+    box-shadow: 0 10px 30px -10px rgba(99,102,241,.55), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .btn-primary::after{
+    content:""; position:absolute; inset:0; border-radius: inherit;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform .8s ease; z-index:-1;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 40px -10px rgba(99,102,241,.7), inset 0 1px 0 rgba(255,255,255,.2); }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line-2);
+    color: #fff;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,.2); }
+
+  /* Card */
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .card:hover { border-color: rgba(255,255,255,.14); transform: translateY(-2px); box-shadow: 0 20px 50px -30px rgba(99,102,241,.4); }
+  .card-grad-border {
+    position: relative;
+  }
+  .card-grad-border::before {
+    content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+    background: linear-gradient(140deg, rgba(139,92,246,.6), rgba(59,130,246,.2) 40%, rgba(255,255,255,.02) 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events:none;
+  }
+
+  .divider { height:1px; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal[data-delay="1"] { transition-delay: .08s; }
+  .reveal[data-delay="2"] { transition-delay: .16s; }
+  .reveal[data-delay="3"] { transition-delay: .24s; }
+  .reveal[data-delay="4"] { transition-delay: .32s; }
+
+  /* Header */
+  .nav-link { color: #B7B7C2; position: relative; transition: color .2s; }
+  .nav-link:hover { color: #fff; }
+  .nav-link::after { content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px; background: linear-gradient(90deg,#8B5CF6,#3B82F6); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  /* Tabs */
+  .tab-btn { transition: color .2s; }
+  .tab-indicator {
+    position: absolute; top: 4px; bottom: 4px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(139,92,246,.25), rgba(59,130,246,.25));
+    border: 1px solid rgba(255,255,255,.1);
+    transition: transform .4s cubic-bezier(.6,.2,.1,1.2), width .4s cubic-bezier(.6,.2,.1,1.2);
+  }
+
+  /* Accordion */
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform .25s ease; }
+  details .acc-body {
+    overflow: hidden; max-height: 0; opacity: 0;
+    transition: max-height .35s ease, opacity .35s ease, padding .25s ease;
+  }
+  details[open] .acc-body { max-height: 800px; opacity: 1; }
+
+  /* Process line */
+  .process-line {
+    position: absolute; left: 0; right: 0; top: 32px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(139,92,246,.5) 15%, rgba(59,130,246,.5) 85%, transparent);
+  }
+
+  /* Form */
+  .input {
+    width: 100%; background: rgba(255,255,255,0.02);
+    border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+    color: #fff; font-size: 14px;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .input::placeholder { color: #6B6B7A; }
+  .input:focus { outline: none; border-color: rgba(139,92,246,.6); background: rgba(139,92,246,.05); box-shadow: 0 0 0 4px rgba(139,92,246,.1); }
+  .label { font-size: 12px; color: #B7B7C2; letter-spacing: .02em; }
+  .req { color: #F472B6; margin-left: 4px; }
+
+  /* Marquee logos */
+  .marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); overflow: hidden; }
+  .marquee-track { display: flex; gap: 64px; animation: scroll 30s linear infinite; width: max-content; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Code-style accent label */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: #B7B7C2;
+  }
+  .eyebrow .dot { width:6px; height:6px; border-radius:9999px; background: linear-gradient(135deg,#8B5CF6,#3B82F6); box-shadow: 0 0 12px rgba(139,92,246,.7); }
+
+  /* Recommended badge */
+  .badge-rec {
+    background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(59,130,246,.2));
+    border: 1px solid rgba(139,92,246,.5);
+    color: #C7B9FF; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 9999px;
+    letter-spacing: .04em;
+  }
+
+  /* Required badge */
+  .badge-required {
+    background: rgba(244,114,182,0.1);
+    border: 1px solid rgba(244,114,182,0.35);
+    color: #F9A8D4; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 9999px;
+  }
+
+  /* Section number eyebrow */
+  .sec-num { font-family: 'JetBrains Mono', monospace; color: #5B5B6E; font-size: 12px; }
+
+  /* Footer */
+  footer a:hover { color: #fff; }
+
+  /* Smooth focus rings */
+  a:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 2px solid rgba(139,92,246,.6); outline-offset: 3px; border-radius: 6px;
+  }
+
+  /* Image placeholder */
+  .img-placeholder {
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.025) 0 12px, transparent 12px 24px),
+      linear-gradient(135deg, rgba(139,92,246,0.10), rgba(59,130,246,0.10));
+    border: 1px solid var(--line);
+    color: #6B6B7A;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+  }
+
+  /* Bar fill animation for strengths */
+  @keyframes barFill {
+    from { width: 0; }
+  }
+  .bar-anim { animation: barFill 1.4s cubic-bezier(.6,.2,.1,1.0) .3s both; }
+
+  /* Coming soon shimmer for works */
+  .coming-soon-tile {
+    position: relative;
+    overflow: hidden;
+  }
+  .coming-soon-tile::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.04) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: cs-shine 4.5s ease-in-out infinite;
+  }
+  @keyframes cs-shine {
+    0% { transform: translateX(-100%); }
+    60%, 100% { transform: translateX(100%); }
+  }
+
+
+
+  /* ===== Cinematic Overture (scroll-pinned 15s) ===== */
+  .overture {
+    position: relative;
+    height: 380vh;
+    background: linear-gradient(180deg, #0A0A0F 0%, #0B0B16 50%, #0A0A0F 100%);
+  }
+  @media (max-width: 768px) {
+    .overture { height: 320vh; }
+  }
+  .overture-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .overture-pin::before {
+    content: ""; position: absolute; inset: -20%;
+    background:
+      radial-gradient(circle at 80% 30%, rgba(59,130,246,0.18), transparent 60%),
+      radial-gradient(circle at 20% 70%, rgba(139,92,246,0.16), transparent 60%);
+    filter: blur(60px);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .overture-pin::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    pointer-events: none;
+  }
+  /* Top HUD: progress + chapter dots + skip */
+  .overture-hud {
+    position: absolute; top: 0; left: 0; right: 0;
+    z-index: 5;
+    padding: 6rem 1.5rem 0;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .overture-chapter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+  }
+  .overture-progress {
+    width: min(320px, 60vw); height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px; overflow: hidden;
+  }
+  .overture-progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #8B5CF6, #3B82F6);
+    transition: width 0.08s linear;
+  }
+  .overture-dots {
+    display: flex; gap: 10px;
+  }
+  .beat-dot {
+    width: 7px; height: 7px; border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    transition: background 0.45s ease, transform 0.45s ease, width 0.45s ease;
+  }
+  .beat-dot.active {
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    transform: scale(1.15);
+    width: 24px;
+  }
+  .overture-skip {
+    position: absolute; top: 5rem; right: 1.5rem; z-index: 6;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.45);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(20,20,30,0.4);
+    backdrop-filter: blur(8px);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .overture-skip:hover {
+    color: #fff; border-color: rgba(255,255,255,0.25); background: rgba(30,30,40,0.5);
+  }
+  /* Beats */
+  .beat {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    padding: 8rem 1.5rem 4rem;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+    transform: scale(0.97);
+    pointer-events: none;
+  }
+  .beat.active {
+    opacity: 1; transform: scale(1); pointer-events: auto;
+  }
+  .beat-inner {
+    max-width: 1000px; width: 100%;
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+  .beat-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: #C7B9FF;
+  }
+  .beat-eyebrow .beat-eye-dot {
+    width: 6px; height: 6px; border-radius: 999px;
+    background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+    box-shadow: 0 0 12px rgba(139,92,246,0.8);
+  }
+  .beat-title {
+    font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 6.5vw, 80px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-top: 2rem;
+    color: #fff;
+  }
+  .beat-title-final {
+    font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin-top: 2rem;
+  }
+  /* Beat 1: issues */
+  .beat-stack {
+    display: flex; justify-content: center; flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin-top: 3.5rem;
+  }
+  .beat-issue {
+    font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 5.5vw, 64px);
+    color: #fff;
+    text-decoration: line-through;
+    text-decoration-color: rgba(244, 63, 94, 0.65);
+    text-decoration-thickness: 4px;
+    opacity: 0;
+  }
+  .beat.active .beat-issue { animation: issuePop 0.55s ease both; }
+  .beat.active .beat-issue:nth-of-type(1) { animation-delay: 0.35s; }
+  .beat.active .beat-issue:nth-of-type(2) { animation-delay: 0.55s; }
+  .beat.active .beat-issue:nth-of-type(3) { animation-delay: 0.75s; }
+  @keyframes issuePop {
+    from { opacity: 0; transform: translateY(20px); text-decoration-color: transparent; }
+    to { opacity: 1; transform: none; text-decoration-color: rgba(244, 63, 94, 0.65); }
+  }
+  /* Beat 2: chain */
+  .beat-chain {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 3.5rem;
+  }
+  .chain-node {
+    font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    font-size: clamp(20px, 2.8vw, 32px);
+    padding: 14px 26px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(255,255,255,0.85);
+    opacity: 0;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .chain-x {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(22px, 3vw, 32px);
+    color: rgba(244, 63, 94, 0.75);
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+  .beat.active .chain-node { opacity: 0.45; transform: none; }
+  .beat.active .chain-node:nth-of-type(1) { animation: chainNodeIn 0.4s 0.2s ease both; }
+  .beat.active .chain-node:nth-of-type(2) { animation: chainNodeIn 0.4s 0.35s ease both; opacity: 0.45; }
+  .beat.active .chain-node:nth-of-type(3) { animation: chainNodeIn 0.4s 0.5s ease both; opacity: 0.45; }
+  .beat.active .chain-x { animation: chainBreak 0.45s ease both; }
+  .beat.active .chain-x:nth-of-type(1) { animation-delay: 0.7s; }
+  .beat.active .chain-x:nth-of-type(2) { animation-delay: 0.85s; }
+  @keyframes chainNodeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 0.45; transform: none; }
+  }
+  @keyframes chainBreak {
+    0% { opacity: 0; transform: scale(0.4) rotate(-90deg); }
+    60% { opacity: 1; transform: scale(1.3) rotate(15deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .beat-sub {
+    margin-top: 3rem;
+    font-size: clamp(15px, 1.8vw, 20px);
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    opacity: 0;
+  }
+  .beat.active .beat-sub { animation: subFade 0.6s 1.1s ease both; }
+  @keyframes subFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Beat 3: agent chips */
+  .beat-agents {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem;
+    margin-top: 3.5rem;
+    max-width: 720px; margin-left: auto; margin-right: auto;
+  }
+  .agent-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(13px, 1.5vw, 17px);
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.08));
+    border: 1px solid rgba(139,92,246,0.35);
+    color: #D4C5FF;
+    opacity: 0;
+    box-shadow: 0 4px 20px -8px rgba(139,92,246,0.4);
+  }
+  .beat.active .agent-chip { animation: chipPop 0.5s ease both; }
+  .beat.active .agent-chip:nth-of-type(1) { animation-delay: 0.20s; }
+  .beat.active .agent-chip:nth-of-type(2) { animation-delay: 0.35s; }
+  .beat.active .agent-chip:nth-of-type(3) { animation-delay: 0.50s; }
+  .beat.active .agent-chip:nth-of-type(4) { animation-delay: 0.65s; }
+  .beat.active .agent-chip:nth-of-type(5) { animation-delay: 0.80s; }
+  .beat.active .agent-chip:nth-of-type(6) { animation-delay: 0.95s; }
+  @keyframes chipPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.85); }
+    to { opacity: 1; transform: none; }
+  }
+  /* Beat 4: stats */
+  .beat-stats {
+    display: grid; grid-template-columns: repeat(3, auto);
+    justify-content: center; gap: 2rem 3.5rem;
+    margin-top: 3.5rem;
+  }
+  @media (max-width: 640px) {
+    .beat-stats { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  .stat-n {
+    font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.55);
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+  .beat.active .beat-stats > div { animation: chipPop 0.5s ease both; }
+  .beat.active .beat-stats > div:nth-of-type(1) { animation-delay: 0.4s; }
+  .beat.active .beat-stats > div:nth-of-type(2) { animation-delay: 0.55s; }
+  .beat.active .beat-stats > div:nth-of-type(3) { animation-delay: 0.7s; }
+
+
+  /* Approach: flow diagram */
+  .flow-step {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .flow-step-tier {
+    background: rgba(244,63,94,0.025);
+    border-color: rgba(244,63,94,0.18);
+  }
+  .flow-step-lunagle {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(59,130,246,0.06));
+    border: 1px solid rgba(139,92,246,0.30);
+  }
+  .flow-arrow {
+    display: flex; justify-content: center; padding: 4px 0;
+  }
+  .flow-arrow-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.28);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .flow-arrow-label-bright {
+    color: rgba(199,185,255,0.85);
+  }
+
+  /* Mobile menu */
+  @media (max-width: 768px){
+    .nav-desktop { display: none; }
+  }
+  @media (min-width: 769px){
+    .nav-mobile-btn { display: none; }
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(20,20,30,.92); border: 1px solid rgba(139,92,246,.4);
+    color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: all .35s cubic-bezier(.2,.7,.2,1);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+
+<body class="font-sans">
+
+<!-- ============ HEADER ============ -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-ink-900/70 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-2.5 group" aria-label="Lunagle Web Design ホーム">
+      <span class="brand-logo relative w-9 h-9 rounded-lg overflow-hidden bg-ink-900 border border-white/10">
+        <img src="assets/logo.png" alt="Lunagle" class="absolute inset-0 w-full h-full object-cover" />
+      </span>
+      <span class="font-display font-bold tracking-tight text-[15px]">Lunagle <span class="text-white/60 font-medium">Web Design</span></span>
+    </a>
+
+    <nav class="nav-desktop flex items-center gap-8 text-sm">
+      <a href="#approach" class="nav-link">仕組み</a>
+      <a href="#strengths" class="nav-link">強み</a>
+      <a href="#comparison" class="nav-link">比較</a>
+      <a href="#pricing" class="nav-link">料金</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#contact" class="btn-primary text-sm font-semibold px-4 py-2 rounded-lg">無料相談</a>
+    </nav>
+
+    <button class="nav-mobile-btn p-2 -mr-2" aria-label="メニューを開く" id="navToggle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-ink-900/95 backdrop-blur-xl">
+    <div class="px-5 py-4 flex flex-col gap-3 text-sm">
+      <a href="#approach" class="py-2 text-white/80">仕組み</a>
+      <a href="#strengths" class="py-2 text-white/80">強み</a>
+      <a href="#comparison" class="py-2 text-white/80">比較</a>
+      <a href="#process" class="py-2 text-white/80">流れ</a>
+      <a href="#works" class="py-2 text-white/80">実績</a>
+      <a href="#pricing" class="py-2 text-white/80">料金</a>
+      <a href="#faq" class="py-2 text-white/80">FAQ</a>
+      <a href="#contact" class="btn-primary text-center font-semibold px-4 py-2.5 rounded-lg mt-2">無料相談</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <div class="orb a"></div>
+    <div class="orb b"></div>
+    <div class="orb c"></div>
+    <div class="noise"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 w-full">
+    <div class="max-w-4xl">
+      <div class="eyebrow reveal"><span class="dot"></span>LUNAGLE / WEB DESIGN STUDIO — EST. 2024</div>
+
+      <h1 class="reveal mt-6 font-display font-bold tracking-tight leading-[1.05] text-[clamp(40px,7vw,88px)]" data-delay="1">
+        <span class="text-grad block">あなたの事業に、</span>
+        <span class="text-grad block">最適なWebを。</span>
+      </h1>
+
+      <p class="reveal mt-7 text-lg md:text-xl text-white/70 max-w-2xl leading-[1.9] jp-pretty" data-delay="2">
+        HP・LP制作は<span class="text-white font-semibold">Lunagle Web Design</span>へ。<br />AIネイティブな制作チームが、ブランドと成果を両立する一枚を仕立てます。
+      </p>
+
+      <div class="reveal mt-10 flex flex-wrap items-center gap-3" data-delay="3">
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm">
+          無料相談はこちら
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#works" class="btn-ghost inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm">
+          実績を見る
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <p class="reveal mt-5 text-[13px] text-white/45 leading-relaxed" data-delay="3">ご相談は無料・しつこい営業はいたしません。24時間以内にご返信します。</p>
+
+      <!-- Stats strip -->
+      <div class="reveal mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 border border-white/5 rounded-2xl overflow-hidden max-w-3xl" data-delay="4">
+        <div class="bg-ink-900/80 p-5">
+          <div class="font-display font-bold text-2xl md:text-3xl"><span class="text-grad">3</span><span class="text-white/60 text-base ml-1">営業日〜</span></div>
+          <div class="text-xs text-white/50 mt-1 tracking-wider">初稿スピード</div>
+        </div>
+        <div class="bg-ink-900/80 p-5">
+          <div class="font-display font-bold text-2xl md:text-3xl text-white">1/3</div>
+          <div class="text-xs text-white/50 mt-1 tracking-wider">従来比 制作工数</div>
+        </div>
+        <div class="bg-ink-900/80 p-5">
+          <div class="font-display font-bold text-2xl md:text-3xl text-white">24h</div>
+          <div class="text-xs text-white/50 mt-1 tracking-wider">問い合わせ返信</div>
+        </div>
+        <div class="bg-ink-900/80 p-5">
+          <div class="font-display font-bold text-2xl md:text-3xl text-white">¥49,800〜</div>
+          <div class="text-xs text-white/50 mt-1 tracking-wider">LP最安プラン</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.3em] text-white/40 font-mono flex flex-col items-center gap-2" aria-hidden="true">
+    <span>SCROLL</span>
+    <span class="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"></span>
+  </div>
+</section>
+
+<!-- ============ CINEMATIC OVERTURE (scroll-pinned) ============ -->
+<section id="overture" class="overture" aria-label="ストーリー">
+  <div class="overture-pin">
+    <a href="#why-now" class="overture-skip" aria-label="スキップ">
+      SKIP <span aria-hidden="true">↓</span>
+    </a>
+    <div class="overture-hud">
+      <div class="overture-chapter-label" id="overtureChapterLabel">CHAPTER 01 / 04 — IS YOUR WEBSITE WORKING?</div>
+      <div class="overture-progress"><div class="overture-progress-bar" id="overtureBar"></div></div>
+      <div class="overture-dots">
+        <span class="beat-dot active"></span>
+        <span class="beat-dot"></span>
+        <span class="beat-dot"></span>
+        <span class="beat-dot"></span>
+      </div>
+    </div>
+
+    <!-- BEAT 1 — Pain -->
+    <div class="beat active" data-beat="0">
+      <div class="beat-inner">
+        <div class="beat-eyebrow"><span class="beat-eye-dot"></span>CHAPTER 01 — IS YOUR WEBSITE WORKING?</div>
+        <h2 class="beat-title">
+          そのWebサイトは、ちゃんと、<br><span class="text-grad">事業に効いていますか？</span>
+        </h2>
+        <div class="beat-stack">
+          <span class="beat-issue">高い</span>
+          <span class="beat-issue">遅い</span>
+          <span class="beat-issue">選ばれない</span>
+        </div>
+        <p class="beat-sub">何百万もかけたWebサイトが、静かに、埋もれていく時代を終わらせたい。</p>
+      </div>
+    </div>
+
+    <!-- BEAT 2 — No subcontracting by design -->
+    <div class="beat" data-beat="1">
+      <div class="beat-inner">
+        <div class="beat-eyebrow"><span class="beat-eye-dot"></span>CHAPTER 02 — TO CHANGE THE INDUSTRY</div>
+        <h2 class="beat-title">
+          私たちは、最初から<br><span class="text-grad">下請けに、流さない。</span>
+        </h2>
+        <div class="beat-chain">
+          <span class="chain-node">大手</span>
+          <span class="chain-x">×</span>
+          <span class="chain-node">下請</span>
+          <span class="chain-x">×</span>
+          <span class="chain-node">孫請</span>
+        </div>
+        <p class="beat-sub">品質を薄めて、価格を跳ね上げる。その業界の常識を、変えたい。</p>
+      </div>
+    </div>
+
+    <!-- BEAT 3 — Unfair advantage -->
+    <div class="beat" data-beat="2">
+      <div class="beat-inner">
+        <div class="beat-eyebrow"><span class="beat-eye-dot"></span>CHAPTER 03 — OUR UNFAIR ADVANTAGE</div>
+        <h2 class="beat-title">
+          答えは、<br><span class="text-grad">AIエージェント</span>だった。
+        </h2>
+        <div class="beat-agents">
+          <span class="agent-chip">要件整理</span>
+          <span class="agent-chip">情報設計</span>
+          <span class="agent-chip">デザイン</span>
+          <span class="agent-chip">実装</span>
+          <span class="agent-chip">品質チェック</span>
+          <span class="agent-chip">コピー</span>
+        </div>
+        <p class="beat-sub">自社で組み上げた、制作のための知能。エンジニアの仕事を、すぐ隣で支える。</p>
+      </div>
+    </div>
+
+    <!-- BEAT 4 — Promise + outcome -->
+    <div class="beat" data-beat="3">
+      <div class="beat-inner">
+        <div class="beat-eyebrow"><span class="beat-eye-dot"></span>FINAL — IT STARTS IN 3 DAYS</div>
+        <h2 class="beat-title-final">
+          <span class="text-grad">あなたのWebサイトを、</span><br>
+          <span class="text-grad">事業のエンジンに。</span>
+        </h2>
+        <div class="beat-stats">
+          <div>
+            <div class="stat-n text-grad">1/3</div>
+            <div class="stat-l">従来コスト比</div>
+          </div>
+          <div>
+            <div class="stat-n text-grad">3日</div>
+            <div class="stat-l">初稿まで</div>
+          </div>
+          <div>
+            <div class="stat-n text-grad">100%</div>
+            <div class="stat-l">エンジニア直担当</div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold text-sm mt-10">
+          無料相談を、ここから始める
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRIDGE / CONTEXT ============ -->
+<section id="why-now" class="relative py-28 md:py-36 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-14 items-start">
+      <div class="reveal md:col-span-5">
+        <div class="eyebrow"><span class="dot"></span>01 / CONTEXT</div>
+        <h2 class="mt-5 font-display font-bold tracking-tight jp-pretty leading-[1.25] text-3xl md:text-4xl lg:text-[44px]">
+          Webサイトを作る、<br />その前に。
+        </h2>
+        <p class="mt-6 text-white/50 text-xs font-mono tracking-wider">— OBSERVATIONS ON THE INDUSTRY</p>
+      </div>
+      <div class="reveal md:col-span-7" data-delay="1">
+        <p class="text-white/80 leading-[2.1] jp-pretty text-base md:text-[17px]">
+          ちゃんとしたサイトが欲しい。でも、見積もりは数百万、納期は数ヶ月、相見積もりは煩雑——。多くの事業者が、Webサイト制作の前で立ち止まります。
+        </p>
+        <p class="mt-7 text-white/55 leading-[2] jp-pretty text-sm md:text-base">
+          時代は変わったはずなのに、制作のかたちは20年前のまま。私たちは、その違和感から始まりました。
+        </p>
+      </div>
+    </div>
+
+    <!-- Three pain points -->
+    <div class="mt-16 md:mt-20 grid md:grid-cols-3 gap-4">
+      <article class="reveal card p-7 md:p-8 relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-rose-300/70 tracking-[0.2em]">ISSUE / 01</span>
+          <span class="font-mono text-xs text-white/15">¥¥¥</span>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-2xl md:text-3xl tracking-tight">高い。</h3>
+        <p class="mt-4 text-sm text-white/60 leading-relaxed jp-pretty">中小事業者の手が出ない見積もり。「広告費に回したいのに」と感じる方がほとんど。</p>
+        <div class="mt-7 pt-5 border-t border-white/5 flex items-baseline justify-between text-xs font-mono">
+          <span class="text-white/35 tracking-wider">BIG AGENCY</span>
+          <span class="text-white/40 line-through decoration-rose-400/50">¥500,000〜</span>
+        </div>
+      </article>
+      <article class="reveal card p-7 md:p-8 relative overflow-hidden" data-delay="1">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-rose-300/70 tracking-[0.2em]">ISSUE / 02</span>
+          <span class="font-mono text-xs text-white/15">/ /</span>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-2xl md:text-3xl tracking-tight">遅い。</h3>
+        <p class="mt-4 text-sm text-white/60 leading-relaxed jp-pretty">「初稿は2ヶ月後」が普通。事業のタイミングは、それを待ってくれません。</p>
+        <div class="mt-7 pt-5 border-t border-white/5 flex items-baseline justify-between text-xs font-mono">
+          <span class="text-white/35 tracking-wider">CONVENTIONAL</span>
+          <span class="text-white/40 line-through decoration-rose-400/50">2〜3ヶ月</span>
+        </div>
+      </article>
+      <article class="reveal card p-7 md:p-8 relative overflow-hidden" data-delay="2">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[11px] text-rose-300/70 tracking-[0.2em]">ISSUE / 03</span>
+          <span class="font-mono text-xs text-white/15">? ?</span>
+        </div>
+        <h3 class="mt-5 font-display font-bold text-2xl md:text-3xl tracking-tight">読めない。</h3>
+        <p class="mt-4 text-sm text-white/60 leading-relaxed jp-pretty">担当者次第で品質が変わる。何にいくらかかっているのか、最後まで見えづらい。</p>
+        <div class="mt-7 pt-5 border-t border-white/5 flex items-baseline justify-between text-xs font-mono">
+          <span class="text-white/35 tracking-wider">TRANSPARENCY</span>
+          <span class="text-white/40 line-through decoration-rose-400/50">担当者依存</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Transition line -->
+    <div class="reveal mt-20 md:mt-24 text-center">
+      <div class="inline-flex flex-col items-center gap-5">
+        <div class="w-px h-12 bg-gradient-to-b from-transparent to-violet-500/70"></div>
+        <p class="font-display text-white/85 text-xl md:text-2xl jp-pretty leading-relaxed">
+          私たちは、その3つを<span class="text-grad font-bold">解きほぐす</span>ために生まれました。
+        </p>
+        <div class="w-px h-12 bg-gradient-to-b from-violet-500/70 to-transparent"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUR APPROACH ============ -->
+<section id="approach" class="relative py-28 md:py-36 border-t border-white/5 bg-ink-850/30">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="reveal max-w-3xl">
+      <div class="eyebrow"><span class="dot"></span>02 / OUR APPROACH</div>
+      <h2 class="mt-5 font-display font-bold tracking-tight jp-pretty leading-[1.12] text-4xl md:text-5xl lg:text-[56px]">
+        下請けに、<br>出しません。
+      </h2>
+      <p class="mt-7 text-white/75 leading-[2] jp-pretty text-base md:text-[17px]">
+        制作会社 → デザイン会社 → コーダー、と階層的に下りていく業界の下請け構造。その都度コミュニケーションコストが積み上がり、品質は薄まり、納期は延び、価格は跳ね上がります。
+      </p>
+      <p class="mt-5 text-white/60 leading-[2] jp-pretty text-sm md:text-base">
+        私たちは、エンジニア自身が、最初から最後まで担当します。
+      </p>
+    </div>
+
+    <!-- Side-by-side flow diagrams -->
+    <div class="mt-16 grid lg:grid-cols-2 gap-5">
+      <!-- 従来 -->
+      <article class="reveal card p-7 md:p-8 relative">
+        <div class="flex items-center justify-between mb-7">
+          <div>
+            <span class="font-mono text-[11px] text-rose-300/70 tracking-[0.2em]">CONVENTIONAL</span>
+            <h3 class="mt-2 font-display font-bold text-xl tracking-tight">業界の下請け構造</h3>
+          </div>
+          <span class="text-[10px] text-white/30 font-mono tracking-wider">N HANDOFFS</span>
+        </div>
+        <div class="space-y-2">
+          <div class="flow-step">
+            <div class="font-mono text-[10px] text-white/35 tracking-wider">CLIENT</div>
+            <div class="font-display font-semibold text-sm mt-1">事業者(あなた)</div>
+          </div>
+          <div class="flow-arrow"><span class="flow-arrow-label">↓ 発注</span></div>
+          <div class="flow-step flow-step-tier">
+            <div class="font-mono text-[10px] text-rose-300/70 tracking-wider">TIER 1 — 元請け</div>
+            <div class="font-display font-semibold text-sm mt-1">大手制作会社</div>
+            <div class="text-[11px] text-white/45 mt-1">+ 中間マージン</div>
+          </div>
+          <div class="flow-arrow"><span class="flow-arrow-label">↓ 外注</span></div>
+          <div class="flow-step flow-step-tier">
+            <div class="font-mono text-[10px] text-rose-300/70 tracking-wider">TIER 2 — 下請け</div>
+            <div class="font-display font-semibold text-sm mt-1">デザイン会社</div>
+          </div>
+          <div class="flow-arrow"><span class="flow-arrow-label">↓ 再委託</span></div>
+          <div class="flow-step flow-step-tier">
+            <div class="font-mono text-[10px] text-rose-300/70 tracking-wider">TIER 3 — 孫請け</div>
+            <div class="font-display font-semibold text-sm mt-1">個人コーダー / 海外外注</div>
+          </div>
+        </div>
+        <div class="mt-8 pt-6 border-t border-white/5 grid grid-cols-3 gap-3">
+          <div>
+            <div class="text-[10px] text-white/35 font-mono tracking-wider">COST</div>
+            <div class="mt-1.5 font-display font-bold text-base text-white/65">高い</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-white/35 font-mono tracking-wider">SPEED</div>
+            <div class="mt-1.5 font-display font-bold text-base text-white/65">遅い</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-white/35 font-mono tracking-wider">QUALITY</div>
+            <div class="mt-1.5 font-display font-bold text-base text-white/65">ブレる</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Lunagle -->
+      <article class="reveal card card-grad-border p-7 md:p-8 relative overflow-hidden" data-delay="1">
+        <div class="absolute inset-0 bg-gradient-to-br from-violet-500/[0.07] to-blue-500/[0.04] pointer-events-none" aria-hidden="true"></div>
+        <div class="relative">
+          <div class="flex items-center justify-between mb-7">
+            <div>
+              <span class="font-mono text-[11px] text-violet-300 tracking-[0.2em]">LUNAGLE WAY</span>
+              <h3 class="mt-2 font-display font-bold text-xl tracking-tight">私たちの直接制作</h3>
+            </div>
+            <span class="text-[10px] text-violet-300/80 font-mono tracking-wider">DIRECT × AI</span>
+          </div>
+          <div class="space-y-2">
+            <div class="flow-step">
+              <div class="font-mono text-[10px] text-white/35 tracking-wider">CLIENT</div>
+              <div class="font-display font-semibold text-sm mt-1">事業者(あなた)</div>
+            </div>
+            <div class="flow-arrow"><span class="flow-arrow-label flow-arrow-label-bright">↓ 直接担当</span></div>
+            <div class="flow-step-lunagle">
+              <div class="flex items-start gap-3">
+                <div class="shrink-0 w-10 h-10 grid place-items-center rounded-lg bg-gradient-to-br from-violet-500/30 to-blue-500/20 border border-white/15">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-mono text-[10px] text-violet-300/80 tracking-[0.15em]">エンジニア直担当</div>
+                  <div class="font-display font-bold text-base mt-1 text-grad">Lunagleのエンジニア</div>
+                  <div class="text-[11px] text-white/60 mt-1.5 leading-relaxed">要件整理 → 設計 → デザイン → 実装 → QA まで一気通貫</div>
+                </div>
+              </div>
+            </div>
+            <div class="flow-arrow"><span class="flow-arrow-label flow-arrow-label-bright">＋ co-work</span></div>
+            <div class="flow-step-lunagle">
+              <div class="flex items-start gap-3">
+                <div class="shrink-0 w-10 h-10 grid place-items-center rounded-lg bg-gradient-to-br from-blue-500/30 to-violet-500/20 border border-white/15">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9FC2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 2v4M16 2v4"/><circle cx="9.5" cy="12" r="1.2" fill="#9FC2FF"/><circle cx="14.5" cy="12" r="1.2" fill="#9FC2FF"/></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="font-mono text-[10px] text-blue-300/80 tracking-[0.15em]">自社開発の制作AI</div>
+                  <div class="font-display font-bold text-base mt-1 text-grad">エンジニアの相棒</div>
+                  <div class="text-[11px] text-white/60 mt-1.5 leading-relaxed">各工程を専用エージェントが伴走、人の判断を最大化</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-3 gap-3">
+            <div>
+              <div class="text-[10px] text-violet-300/80 font-mono tracking-wider">COST</div>
+              <div class="mt-1.5 font-display font-bold text-base text-grad">1/3 へ</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-violet-300/80 font-mono tracking-wider">SPEED</div>
+              <div class="mt-1.5 font-display font-bold text-base text-grad">3営業日</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-violet-300/80 font-mono tracking-wider">QUALITY</div>
+              <div class="mt-1.5 font-display font-bold text-base text-grad">ブレない</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- AI Agent deep-dive panel -->
+    <article class="reveal mt-12 md:mt-14 card card-grad-border p-7 md:p-10 lg:p-12 relative overflow-hidden">
+      <div class="absolute -right-32 -top-32 w-[480px] h-[480px] rounded-full blur-3xl opacity-40 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle, #8B5CF6, transparent 65%);"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full blur-3xl opacity-30 pointer-events-none" aria-hidden="true" style="background: radial-gradient(circle, #3B82F6, transparent 65%);"></div>
+      <div class="relative grid lg:grid-cols-[1fr,1.05fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-px bg-violet-300/60"></span>
+            <span class="font-mono text-[11px] text-violet-300/75 tracking-[0.22em]">自社開発・MADE IN-HOUSE</span>
+          </div>
+          <h3 class="mt-5 font-display font-bold text-3xl md:text-4xl tracking-tight jp-pretty leading-[1.25]">
+            自社で作った、<br />制作のためのAIエージェント。
+          </h3>
+          <p class="mt-6 text-base md:text-[17px] text-white/75 leading-[2] jp-pretty">
+            要件整理から実装まで、各工程に専用のAIエージェントを配置。エンジニアは「人間にしかできない判断」だけに集中できる仕組みを、私たちは自社で開発しました。
+          </p>
+          <p class="mt-5 text-sm md:text-base text-white/55 leading-[2] jp-pretty">
+            だから、エンジニアが直接作っても——この速さで、この金額で実現できる。
+          </p>
+          
+        </div>
+
+        <!-- Agents grid -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">要件整理</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">課題ヒアリング → 構成案を高速に生成</div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">情報設計</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">導線設計 / ワイヤーフレームを起こす</div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">ビジュアル設計</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">ブランド準拠のデザイン案を複数提示</div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">実装</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">クリーンなコード、再利用しやすい構造</div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">品質チェック</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">レスポンシブ・アクセシビリティ・速度</div>
+          </div>
+          <div class="rounded-xl border border-white/10 p-4 bg-white/[0.025] backdrop-blur transition hover:border-white/25">
+            <div class="font-display font-semibold text-base">コピーライティング</div>
+            <div class="text-[11px] text-white/45 mt-2 leading-relaxed">業種に合わせた初稿を生成 → 人が仕上げ</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ STRENGTHS ============ -->
+<section id="strengths" class="relative py-28 md:py-36">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex items-end justify-between flex-wrap gap-6 reveal">
+      <div class="max-w-2xl">
+        <div class="eyebrow"><span class="dot"></span>03 / STRENGTHS</div>
+        <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight jp-pretty">
+          それを支える、3つの強み。
+        </h2>
+        <p class="mt-4 text-white/60 leading-relaxed jp-pretty">速く、賢く、美しく。Lunagle Web Designが、現状の課題に応えるかたち。</p>
+      </div>
+      <div class="hidden md:flex items-center gap-3 font-mono text-xs text-white/30">
+        <span>01 / 03</span><span class="w-12 h-px bg-white/10"></span><span>SPEED · AI · DESIGN</span>
+      </div>
+    </div>
+
+    <!-- Asymmetric grid: 1 large feature card + 2 stacked -->
+    <div class="mt-14 grid md:grid-cols-12 gap-5">
+      <!-- Speed (large) -->
+      <article class="reveal card card-grad-border p-8 md:p-10 md:col-span-7 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-40 pointer-events-none" aria-hidden="true">
+          <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full blur-3xl" style="background: radial-gradient(circle, rgba(139,92,246,0.35), transparent 60%);"></div>
+        </div>
+        <div class="relative">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] text-white/40 tracking-[0.2em]">STRENGTH / 01</span>
+            <span class="badge-rec" style="background: rgba(139,92,246,.12); border-color: rgba(139,92,246,.35); color:#C7B9FF;">FLAGSHIP</span>
+          </div>
+          <h3 class="mt-6 font-display font-bold text-3xl md:text-4xl tracking-tight">圧倒的なスピード。</h3>
+          <p class="mt-5 text-white/70 leading-[1.9] jp-pretty max-w-lg">AIワークフローで従来の<span class="text-white font-semibold">1/3</span>の工数。最短<span class="text-white font-semibold">3営業日</span>で初稿が手に届きます。</p>
+
+          <!-- Comparison bars -->
+          <div class="mt-8 space-y-4 max-w-md">
+            <div>
+              <div class="flex items-baseline justify-between text-xs font-mono">
+                <span class="text-white/50">従来の制作会社</span>
+                <span class="text-white/40">2〜4週間</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full w-[88%] bg-white/15 rounded-full"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between text-xs font-mono">
+                <span class="text-white font-semibold">Lunagle Web Design</span>
+                <span class="text-grad font-semibold">3営業日〜</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-white/5 overflow-hidden">
+                <div class="h-full w-[28%] rounded-full bar-anim" style="background: linear-gradient(90deg, #8B5CF6, #3B82F6);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right column: 2 stacked -->
+      <div class="md:col-span-5 grid gap-5">
+        <!-- AI -->
+        <article class="reveal card p-7 md:p-8 relative overflow-hidden" data-delay="1">
+          <div class="flex items-start gap-5">
+            <div class="shrink-0 w-14 h-14 grid place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-violet-500/10 border border-white/10">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9FC2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3M5 5l2 2M17 17l2 2M2 12h3M19 12h3M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-white/40 tracking-[0.2em]">STRENGTH / 02</span>
+              </div>
+              <h3 class="mt-2 font-display font-bold text-xl tracking-tight">AI活用 × 技術力</h3>
+              <p class="mt-3 text-sm text-white/65 leading-relaxed jp-pretty">AIネイティブな制作チーム。最新技術で、コストと品質の両立を実現します。</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">自社開発AI</span>
+                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">最新フレームワーク</span>
+                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">業種特化テンプレート</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Design -->
+        <article class="reveal card p-7 md:p-8 relative overflow-hidden" data-delay="2">
+          <div class="flex items-start gap-5">
+            <div class="shrink-0 w-14 h-14 grid place-items-center rounded-xl bg-gradient-to-br from-violet-500/20 to-pink-500/10 border border-white/10">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-4a4 4 0 014-4h4M14 3l7 7-9 9H5v-7l9-9z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] text-white/40 tracking-[0.2em]">STRENGTH / 03</span>
+              </div>
+              <h3 class="mt-2 font-display font-bold text-xl tracking-tight">デザイン品質</h3>
+              <p class="mt-3 text-sm text-white/65 leading-relaxed jp-pretty">ブランドの世界観を損なわず、見た目だけでなく成果に直結するデザインを。</p>
+              <!-- Mini bars -->
+              <div class="mt-4 grid grid-cols-3 gap-2">
+                <div>
+                  <div class="text-[10px] text-white/40 font-mono">BRAND</div>
+                  <div class="mt-1 h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full w-[92%] rounded-full" style="background: linear-gradient(90deg,#8B5CF6,#3B82F6);"></div></div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-white/40 font-mono">UX</div>
+                  <div class="mt-1 h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full w-[88%] rounded-full" style="background: linear-gradient(90deg,#8B5CF6,#3B82F6);"></div></div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-white/40 font-mono">CVR</div>
+                  <div class="mt-1 h-1 rounded-full bg-white/5 overflow-hidden"><div class="h-full w-[95%] rounded-full" style="background: linear-gradient(90deg,#8B5CF6,#3B82F6);"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section id="comparison" class="relative py-28 md:py-36 border-t border-white/5 bg-ink-850/30">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="reveal max-w-3xl">
+      <div class="eyebrow"><span class="dot"></span>04 / COMPARISON</div>
+      <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">他の選択肢と、比べる。</h2>
+      <p class="mt-5 text-white/65 jp-pretty leading-[1.9]">大手制作会社、フリーランス、ノーコードツール。<br class="hidden md:block" />それぞれの良さの「いいとこ取り」を、私たちは目指しました。</p>
+    </div>
+
+    <!-- Desktop table -->
+    <div class="reveal mt-14 hidden md:block">
+      <div class="card overflow-hidden">
+        <div id="compareGrid" class="grid grid-cols-[1.3fr,1.1fr,1fr,1fr,1fr] text-sm">
+          <!-- Header row -->
+          <div class="px-6 py-7 text-white/40 font-mono text-[11px] tracking-[0.2em] uppercase">比較項目</div>
+          <div class="px-6 py-7 relative bg-gradient-to-b from-violet-500/15 to-blue-500/5 border-l border-r border-violet-500/30">
+            <span class="badge-rec text-[10px] whitespace-nowrap inline-block">★ BEST FIT</span>
+            <div class="font-display font-bold text-lg text-grad mt-3">Lunagle</div>
+            <div class="text-[11px] text-white/40 mt-0.5 font-mono">Web Design</div>
+          </div>
+          <div class="px-6 py-7 border-r border-white/5">
+            <div class="font-display font-bold text-base text-white/75">大手制作会社</div>
+            <div class="text-[11px] text-white/40 mt-0.5 font-mono">Big Agency</div>
+          </div>
+          <div class="px-6 py-7 border-r border-white/5">
+            <div class="font-display font-bold text-base text-white/75">フリーランス</div>
+            <div class="text-[11px] text-white/40 mt-0.5 font-mono">Freelance</div>
+          </div>
+          <div class="px-6 py-7">
+            <div class="font-display font-bold text-base text-white/75">ノーコード</div>
+            <div class="text-[11px] text-white/40 mt-0.5 font-mono">No-code</div>
+          </div>
+          <!-- Rows injected by JS -->
+        </div>
+      </div>
+      <p class="mt-5 text-[11px] text-white/35 font-mono text-right">※ 一般的な相場・傾向に基づく自社調べ</p>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="reveal mt-12 md:hidden" id="compareMobile"></div>
+
+    <!-- Bottom takeaway -->
+    <div class="reveal mt-16 md:mt-20 card card-grad-border p-7 md:p-10 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-violet-500/[0.06] to-blue-500/[0.06] pointer-events-none" aria-hidden="true"></div>
+      <div class="relative grid md:grid-cols-[auto,1fr] gap-7 items-center">
+        <div class="w-16 h-16 grid place-items-center rounded-2xl bg-gradient-to-br from-violet-500/30 to-blue-500/30 border border-white/15 shrink-0">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E9D5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-xl md:text-2xl tracking-tight jp-pretty">大手のクオリティを、フリーランスの軽さで。</h3>
+          <p class="mt-3 text-sm md:text-base text-white/65 leading-[1.9] jp-pretty">AIワークフローと標準化された制作プロセスにより、品質を保ったまま価格と納期を圧縮。透明な見積もりと、月額保守による継続支援までを一気通貫で。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  /* Comparison data */
+  const ROWS = [
+    { label: 'LP制作の相場', unit: '価格', lunagle: { text: '¥49,800〜', isPrice: true }, big: { text: '¥500,000〜' }, free: { text: '¥150,000〜' }, nocode: { text: '¥0〜' } },
+    { label: '初稿納期', unit: 'スピード', lunagle: { mark: '◎', text: '3営業日〜' }, big: { mark: '△', text: '2〜4週間' }, free: { mark: '○', text: '1〜3週間' }, nocode: { mark: '◎', text: '即日(自作)' } },
+    { label: 'デザイン品質', unit: '質感', lunagle: { mark: '◎', text: 'プロ品質' }, big: { mark: '◎', text: 'プロ品質' }, free: { mark: '○', text: '担当差あり' }, nocode: { mark: '△', text: 'テンプレ依存' } },
+    { label: 'AI活用度', unit: '効率', lunagle: { mark: '◎', text: 'ネイティブ' }, big: { mark: '△', text: '限定的' }, free: { mark: '○', text: '担当差あり' }, nocode: { mark: '✕', text: 'なし' } },
+    { label: '保守・運用', unit: 'サポート', lunagle: { mark: '◎', text: '月額プラン' }, big: { mark: '○', text: '別途・高額' }, free: { mark: '△', text: '個人依存' }, nocode: { mark: '○', text: '自分で' } },
+    { label: 'コミュニケーション', unit: '対応速度', lunagle: { mark: '◎', text: '24h以内' }, big: { mark: '△', text: '階層多い' }, free: { mark: '○', text: '個人差あり' }, nocode: { mark: '✕', text: 'なし' } },
+    { label: 'カスタマイズ自由度', unit: '柔軟性', lunagle: { mark: '◎', text: '完全自由' }, big: { mark: '◎', text: '完全自由' }, free: { mark: '◎', text: '完全自由' }, nocode: { mark: '△', text: '制限あり' } },
+  ];
+
+  const MARK_CLS = {
+    '◎': 'text-violet-300',
+    '○': 'text-white/75',
+    '△': 'text-amber-300/80',
+    '✕': 'text-rose-300/70',
+  };
+
+  function cell(c, highlight) {
+    if (!c) return '<div></div>';
+    const wrap = highlight
+      ? 'px-6 py-5 border-t border-violet-500/20 bg-gradient-to-b from-violet-500/10 to-blue-500/5 border-l border-r border-violet-500/30'
+      : 'px-6 py-5 border-t border-white/5 ' + (highlight === false ? '' : '');
+    if (c.isPrice) {
+      return '<div class="' + wrap + '"><div class="font-display font-bold text-xl text-grad">' + c.text + '</div><div class="text-[11px] text-white/35 mt-1 font-mono">税別</div></div>';
+    }
+    if (c.mark) {
+      return '<div class="' + wrap + '"><div class="font-display font-bold text-3xl ' + (MARK_CLS[c.mark] || '') + '">' + c.mark + '</div><div class="text-[12px] mt-1 ' + (highlight ? 'text-white/85' : 'text-white/55') + '">' + c.text + '</div></div>';
+    }
+    return '<div class="' + wrap + '"><div class="font-display font-semibold text-base ' + (highlight ? 'text-grad' : 'text-white/85') + '">' + c.text + '</div></div>';
+  }
+
+  function rightBorderCell(c) {
+    // adds border-r for desktop center columns
+    if (!c) return '<div></div>';
+    if (c.isPrice) {
+      return '<div class="px-6 py-5 border-t border-r border-white/5"><div class="font-display font-semibold text-base text-white/85">' + c.text + '</div><div class="text-[11px] text-white/35 mt-1 font-mono">税別</div></div>';
+    }
+    if (c.mark) {
+      return '<div class="px-6 py-5 border-t border-r border-white/5"><div class="font-display font-bold text-3xl ' + (MARK_CLS[c.mark] || '') + '">' + c.mark + '</div><div class="text-[12px] text-white/55 mt-1">' + c.text + '</div></div>';
+    }
+    return '<div class="px-6 py-5 border-t border-r border-white/5"><div class="font-display font-semibold text-base text-white/85">' + c.text + '</div></div>';
+  }
+
+  function lastCell(c) {
+    if (!c) return '<div></div>';
+    if (c.isPrice) {
+      return '<div class="px-6 py-5 border-t border-white/5"><div class="font-display font-semibold text-base text-white/85">' + c.text + '</div><div class="text-[11px] text-white/35 mt-1 font-mono">税別</div></div>';
+    }
+    if (c.mark) {
+      return '<div class="px-6 py-5 border-t border-white/5"><div class="font-display font-bold text-3xl ' + (MARK_CLS[c.mark] || '') + '">' + c.mark + '</div><div class="text-[12px] text-white/55 mt-1">' + c.text + '</div></div>';
+    }
+    return '<div class="px-6 py-5 border-t border-white/5"><div class="font-display font-semibold text-base text-white/85">' + c.text + '</div></div>';
+  }
+
+  const grid = document.getElementById('compareGrid');
+  if (grid) {
+    ROWS.forEach(row => {
+      const labelHtml = '<div class="px-6 py-5 border-t border-white/5"><div class="font-display font-semibold text-white/90">' + row.label + '</div><div class="text-[11px] text-white/35 font-mono mt-1 tracking-wider">' + row.unit + '</div></div>';
+      grid.insertAdjacentHTML('beforeend', labelHtml + cell(row.lunagle, true) + rightBorderCell(row.big) + rightBorderCell(row.free) + lastCell(row.nocode));
+    });
+  }
+
+  // Mobile rendering: each competitor as a card with all rows
+  const mobile = document.getElementById('compareMobile');
+  if (mobile) {
+    const competitors = [
+      { key: 'lunagle', name: 'Lunagle Web Design', tag: 'BEST FIT', highlight: true },
+      { key: 'big', name: '大手制作会社', tag: 'BIG AGENCY' },
+      { key: 'free', name: 'フリーランス', tag: 'FREELANCE' },
+      { key: 'nocode', name: 'ノーコード', tag: 'NO-CODE' },
+    ];
+    mobile.innerHTML = competitors.map(comp => {
+      const isH = !!comp.highlight;
+      const items = ROWS.map(row => {
+        const c = row[comp.key];
+        let val = '';
+        if (c.isPrice) val = '<span class="font-display font-bold text-base ' + (isH ? 'text-grad' : 'text-white/85') + '">' + c.text + '</span>';
+        else if (c.mark) val = '<span class="font-display font-bold text-lg ' + (MARK_CLS[c.mark] || '') + ' mr-2">' + c.mark + '</span><span class="text-sm ' + (isH ? 'text-white/85' : 'text-white/60') + '">' + c.text + '</span>';
+        else val = '<span class="text-sm ' + (isH ? 'text-grad font-semibold' : 'text-white/85') + '">' + c.text + '</span>';
+        return '<div class="flex items-center justify-between gap-4 py-2.5 border-t border-white/5"><span class="text-xs text-white/55">' + row.label + '</span><span class="text-right">' + val + '</span></div>';
+      }).join('');
+      const cardCls = isH ? 'card card-grad-border p-6 mb-4 relative' : 'card p-6 mb-4';
+      const badge = isH ? '<div class="absolute -top-3 left-6"><span class="badge-rec text-[10px]">★ BEST FIT</span></div>' : '';
+      return '<div class="' + cardCls + '">' + badge + '<div class="flex items-baseline justify-between mb-2"><div class="font-display font-bold text-lg ' + (isH ? 'text-grad' : 'text-white/90') + '">' + comp.name + '</div><div class="text-[10px] font-mono text-white/35 tracking-wider">' + comp.tag + '</div></div>' + items + '</div>';
+    }).join('');
+  }
+})();
+</script>
+
+<!-- ============ PROCESS ============ -->
+<section id="process" class="relative py-28 md:py-36 border-t border-white/5 bg-ink-850/30">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="reveal max-w-3xl">
+      <div class="eyebrow"><span class="dot"></span>05 / PROCESS</div>
+      <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">制作の流れ</h2>
+      <p class="mt-3 text-white/60">ヒアリングから公開後の保守まで、5つのステップで伴走します。</p>
+    </div>
+
+    <div class="relative mt-16 grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-4">
+      <div class="hidden md:block process-line"></div>
+      <!-- Steps -->
+      <!-- ↑↑↑ this loop ↑↑↑ -->
+      <div class="reveal text-center md:text-left">
+        <div class="relative w-16 h-16 mx-auto md:mx-0 rounded-full bg-ink-900 border border-white/10 grid place-items-center">
+          <span class="font-mono text-xs text-white/40">01</span>
+          <div class="absolute inset-0 rounded-full ring-1 ring-violet-500/30"></div>
+        </div>
+        <h3 class="mt-5 font-display font-semibold text-lg">ヒアリング</h3>
+        <p class="mt-2 text-sm text-white/55 leading-relaxed">事業の現在地、目的、ターゲット、参考イメージを徹底ヒアリング。</p>
+      </div>
+      <div class="reveal text-center md:text-left" data-delay="1">
+        <div class="relative w-16 h-16 mx-auto md:mx-0 rounded-full bg-ink-900 border border-white/10 grid place-items-center">
+          <span class="font-mono text-xs text-white/40">02</span>
+        </div>
+        <h3 class="mt-5 font-display font-semibold text-lg">設計</h3>
+        <p class="mt-2 text-sm text-white/55 leading-relaxed">情報設計とワイヤーフレーム。AIで構成案を高速に複数比較。</p>
+      </div>
+      <div class="reveal text-center md:text-left" data-delay="2">
+        <div class="relative w-16 h-16 mx-auto md:mx-0 rounded-full bg-ink-900 border border-white/10 grid place-items-center">
+          <span class="font-mono text-xs text-white/40">03</span>
+        </div>
+        <h3 class="mt-5 font-display font-semibold text-lg">制作</h3>
+        <p class="mt-2 text-sm text-white/55 leading-relaxed">デザイン・コーディング。週次レビューで方向性を擦り合わせ。</p>
+      </div>
+      <div class="reveal text-center md:text-left" data-delay="3">
+        <div class="relative w-16 h-16 mx-auto md:mx-0 rounded-full bg-ink-900 border border-white/10 grid place-items-center">
+          <span class="font-mono text-xs text-white/40">04</span>
+        </div>
+        <h3 class="mt-5 font-display font-semibold text-lg">公開</h3>
+        <p class="mt-2 text-sm text-white/55 leading-relaxed">サーバー設定・デプロイ・計測タグ設定まで一気通貫で対応。</p>
+      </div>
+      <div class="reveal text-center md:text-left" data-delay="4">
+        <div class="relative w-16 h-16 mx-auto md:mx-0 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 grid place-items-center" style="box-shadow: 0 12px 30px -10px rgba(139,92,246,.7);">
+          <span class="font-mono text-xs text-white font-semibold">05</span>
+        </div>
+        <h3 class="mt-5 font-display font-semibold text-lg">保守</h3>
+        <p class="mt-2 text-sm text-white/55 leading-relaxed">月額保守で運用を継続支援。軽微な修正・監視・レポートまで。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section id="works" class="relative py-28 md:py-36 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="flex items-end justify-between flex-wrap gap-6 reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>06 / WORKS</div>
+        <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">制作実績</h2>
+        <p class="mt-3 text-white/60 max-w-xl jp-pretty">現在、最初のプロジェクトを鋭意制作中です。近日公開予定。</p>
+      </div>
+      <div class="hidden md:flex items-center gap-3 font-mono text-xs text-white/35">
+        <span>近日公開予定</span>
+      </div>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-5">
+      <!-- Coming Soon × 3 -->
+      <article class="reveal card overflow-hidden">
+        <div class="aspect-[4/3] coming-soon-tile bg-ink-850/60 border-b border-white/5 relative">
+          <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 32px 32px;"></div>
+            <div class="absolute inset-0 opacity-50" style="background: radial-gradient(circle at 30% 50%, rgba(139,92,246,0.25), transparent 60%);"></div>
+          </div>
+          <div class="relative h-full grid place-items-center">
+            <div class="text-center">
+              <div class="font-mono text-[10px] tracking-[0.3em] text-white/40">CASE — 001</div>
+              <div class="mt-3 font-display font-bold text-2xl text-grad">Coming Soon</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-[11px] text-white/35 font-mono">
+            <span>LP / HP</span><span>·</span><span>TBA</span><span>·</span><span>2026</span>
+          </div>
+          <h3 class="mt-2 font-display font-semibold text-lg text-white/70">最初の制作実績を、近日公開予定。</h3>
+          <p class="mt-3 text-sm text-white/45 leading-relaxed jp-pretty">公開準備が整い次第、こちらに掲載いたします。</p>
+        </div>
+      </article>
+
+      <article class="reveal card overflow-hidden" data-delay="1">
+        <div class="aspect-[4/3] coming-soon-tile bg-ink-850/60 border-b border-white/5 relative">
+          <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 32px 32px;"></div>
+            <div class="absolute inset-0 opacity-50" style="background: radial-gradient(circle at 70% 60%, rgba(59,130,246,0.25), transparent 60%);"></div>
+          </div>
+          <div class="relative h-full grid place-items-center">
+            <div class="text-center">
+              <div class="font-mono text-[10px] tracking-[0.3em] text-white/40">CASE — 002</div>
+              <div class="mt-3 font-display font-bold text-2xl text-grad">Coming Soon</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-[11px] text-white/35 font-mono">
+            <span>LP / HP</span><span>·</span><span>TBA</span><span>·</span><span>2026</span>
+          </div>
+          <h3 class="mt-2 font-display font-semibold text-lg text-white/70">プロジェクト準備中。</h3>
+          <p class="mt-3 text-sm text-white/45 leading-relaxed jp-pretty">第二弾の事例を、まもなく公開いたします。</p>
+        </div>
+      </article>
+
+      <article class="reveal card overflow-hidden" data-delay="2">
+        <div class="aspect-[4/3] coming-soon-tile bg-ink-850/60 border-b border-white/5 relative">
+          <div class="absolute inset-0" aria-hidden="true">
+            <div class="absolute inset-0 opacity-30" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 32px 32px;"></div>
+            <div class="absolute inset-0 opacity-50" style="background: radial-gradient(circle at 50% 30%, rgba(99,102,241,0.25), transparent 60%);"></div>
+          </div>
+          <div class="relative h-full grid place-items-center">
+            <div class="text-center">
+              <div class="font-mono text-[10px] tracking-[0.3em] text-white/40">CASE — 003</div>
+              <div class="mt-3 font-display font-bold text-2xl text-grad">Coming Soon</div>
+            </div>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center gap-2 text-[11px] text-white/35 font-mono">
+            <span>LP / HP</span><span>·</span><span>TBA</span><span>·</span><span>2026</span>
+          </div>
+          <h3 class="mt-2 font-display font-semibold text-lg text-white/70">あなたの事例がここに。</h3>
+          <p class="mt-3 text-sm text-white/45 leading-relaxed jp-pretty">最初の数社限定で、特別価格でのご相談を承っております。</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Founding-customer banner -->
+    <div class="reveal mt-10 card p-6 md:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="flex items-start gap-4">
+        <div class="shrink-0 w-10 h-10 grid place-items-center rounded-lg bg-gradient-to-br from-violet-500/20 to-blue-500/20 border border-white/10">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7B9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+        </div>
+        <div>
+          <div class="font-display font-semibold text-base">ファーストクライアント募集中</div>
+          <p class="mt-1 text-sm text-white/60 jp-pretty">最初の数社限定で、実績掲載をご許可いただける方には特別価格でご提案いたします。</p>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm shrink-0">
+        詳しく相談する
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="relative py-28 md:py-36 border-t border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="reveal max-w-3xl">
+      <div class="eyebrow"><span class="dot"></span>07 / PRICING</div>
+      <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">料金・プラン</h2>
+      <p class="mt-3 text-white/60">明朗会計。すべて税別表記、月額保守プラン(必須)が別途かかります。</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mt-12 flex justify-center">
+      <div id="tabs" class="relative inline-flex items-center bg-ink-800/60 border border-white/10 rounded-xl p-1 backdrop-blur">
+        <div id="tabIndicator" class="tab-indicator"></div>
+        <button data-tab="lp" class="tab-btn relative z-10 px-6 md:px-8 py-2.5 font-semibold text-sm">LP制作</button>
+        <button data-tab="hp" class="tab-btn relative z-10 px-6 md:px-8 py-2.5 font-semibold text-sm">HP制作</button>
+      </div>
+    </div>
+
+    <!-- Plans -->
+    <div id="planGrid" class="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Monthly maintenance (required) -->
+    <div class="reveal mt-12 card card-grad-border p-7 md:p-10 relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-br from-violet-500/[0.06] to-blue-500/[0.06]" aria-hidden="true"></div>
+      <div class="relative flex flex-col md:flex-row md:items-center gap-8 justify-between">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="badge-required">必須</span>
+            <span class="font-mono text-xs text-white/40">MAINTENANCE PLAN</span>
+          </div>
+          <h3 class="mt-3 font-display font-bold text-2xl md:text-3xl tracking-tight">月額保守・管理プラン</h3>
+          <p class="mt-3 text-white/65 text-sm leading-relaxed">
+            軽微なテキスト・画像修正、サーバー監視、SSL更新、セキュリティアップデート、月次レポート、軽微な不具合対応を含みます。
+            最低6ヶ月契約。
+          </p>
+          <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+            <li class="flex items-center gap-2 text-white/70"><span class="w-1 h-1 rounded-full bg-violet-400"></span>軽微なテキスト・画像修正</li>
+            <li class="flex items-center gap-2 text-white/70"><span class="w-1 h-1 rounded-full bg-violet-400"></span>サーバー監視・SSL更新</li>
+            <li class="flex items-center gap-2 text-white/70"><span class="w-1 h-1 rounded-full bg-violet-400"></span>セキュリティアップデート</li>
+            <li class="flex items-center gap-2 text-white/70"><span class="w-1 h-1 rounded-full bg-violet-400"></span>月次レポート</li>
+            <li class="flex items-center gap-2 text-white/70"><span class="w-1 h-1 rounded-full bg-violet-400"></span>軽微な不具合対応</li>
+          </ul>
+        </div>
+        <div class="text-left md:text-right shrink-0">
+          <div class="font-mono text-xs text-white/40">FROM</div>
+          <div class="mt-1 font-display font-bold text-5xl md:text-6xl text-grad">¥30,000</div>
+          <div class="mt-1 text-white/50 text-sm">/ 月(最低6ヶ月)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Options - rich grid -->
+    <div class="mt-20">
+      <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-10">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>ADD-ONS</div>
+          <h3 class="mt-3 font-display font-bold text-3xl md:text-4xl tracking-tight">追加オプション</h3>
+          <p class="mt-3 text-white/60 jp-pretty max-w-2xl">基本プランに、必要なものだけを。すべて税別・組み合わせ自由です。</p>
+        </div>
+        <div class="hidden md:flex items-center gap-3 font-mono text-xs text-white/30">
+          <span>7 CATEGORIES</span><span class="w-12 h-px bg-white/10"></span><span>22 ITEMS</span>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5" id="optionsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="relative py-28 md:py-36 border-t border-white/5 bg-ink-850/30">
+  <div class="max-w-4xl mx-auto px-5 md:px-8">
+    <div class="reveal text-center">
+      <div class="eyebrow justify-center inline-flex"><span class="dot"></span>08 / FAQ</div>
+      <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">よくあるご質問</h2>
+      <p class="mt-4 text-white/60 jp-pretty leading-relaxed">お見積もり前に、よく聞かれること。気になる項目だけ、お読みください。</p>
+    </div>
+
+    <div class="mt-14" id="faqList"></div>
+
+    <!-- Closing CTA -->
+    <div class="reveal mt-14 card p-7 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="max-w-xl">
+        <h3 class="font-display font-semibold text-lg md:text-xl tracking-tight">他に気になることがあれば、お気軽にどうぞ。</h3>
+        <p class="mt-2 text-sm text-white/60 jp-pretty leading-relaxed">ご相談だけのご連絡でも構いません。営業のお電話やしつこいフォローはいたしません。</p>
+      </div>
+      <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm shrink-0">
+        無料で相談する
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="relative py-28 md:py-36 border-t border-white/5 overflow-hidden">
+  <div class="absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-br from-violet-500/10 via-transparent to-blue-500/10"></div>
+    <div class="absolute -inset-20 opacity-40">
+      <div class="orb a" style="left:10%; top:20%;"></div>
+      <div class="orb b" style="right:10%; top:0%;"></div>
+    </div>
+  </div>
+  <div class="relative max-w-5xl mx-auto px-5 md:px-8 text-center">
+    <div class="reveal">
+      <div class="eyebrow justify-center inline-flex"><span class="dot"></span>LET'S START</div>
+      <h2 class="mt-6 font-display font-bold tracking-tight leading-[1.1] text-[clamp(36px,6vw,72px)]">
+        <span class="text-grad">無料相談で、</span><br />
+        <span class="text-grad">すべてが始まる。</span>
+      </h2>
+      <p class="mt-8 text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
+        お見積もり・ご相談、お気軽にどうぞ。<span class="text-white font-semibold">24時間以内に</span>返信します。<br class="hidden md:block" />ご相談だけのご連絡でも、もちろん大丈夫です。
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold">
+          無料相談はこちら
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="tel:0000000000" class="btn-ghost inline-flex items-center gap-2 px-7 py-4 rounded-xl font-semibold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          電話でのお問い合わせ
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT FORM ============ -->
+<section id="contact" class="relative py-28 md:py-36 border-t border-white/5">
+  <div class="max-w-5xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-[1fr,1.4fr] gap-12 md:gap-16">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span>09 / CONTACT</div>
+        <h2 class="mt-4 font-display font-bold text-4xl md:text-5xl tracking-tight">お問い合わせ</h2>
+        <p class="mt-4 text-white/70 leading-relaxed">必須項目をご記入の上、送信してください。24時間以内にご返信いたします。営業のお電話やしつこいフォローはいたしません、安心してご連絡ください。</p>
+        <div class="mt-8 space-y-3 text-sm text-white/55">
+          <div class="flex items-center gap-3"><span class="font-mono text-white/40 w-16">EMAIL</span><span>contact@lunagle.design</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-white/40 w-16">TIME</span><span>平日 10:00 – 19:00(返信は24時間以内)</span></div>
+          <div class="flex items-center gap-3"><span class="font-mono text-white/40 w-16">AREA</span><span>全国対応(オンライン完結)</span></div>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal card p-7 md:p-9" novalidate data-delay="1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="label" for="f-name">お名前<span class="req">*</span></label>
+            <input id="f-name" name="name" required class="input mt-2" placeholder="山田 太郎" autocomplete="name" />
+          </div>
+          <div>
+            <label class="label" for="f-company">会社名</label>
+            <input id="f-company" name="company" class="input mt-2" placeholder="株式会社ルナグル" autocomplete="organization" />
+          </div>
+          <div>
+            <label class="label" for="f-email">メールアドレス<span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" required class="input mt-2" placeholder="taro@example.com" autocomplete="email" />
+          </div>
+          <div>
+            <label class="label" for="f-tel">電話番号</label>
+            <input id="f-tel" name="tel" type="tel" class="input mt-2" placeholder="090-0000-0000" autocomplete="tel" />
+          </div>
+          <div class="sm:col-span-2">
+            <span class="label">興味のあるプラン</span>
+            <div class="mt-3 grid grid-cols-3 gap-2 text-sm">
+              <label class="cursor-pointer">
+                <input type="radio" name="plan" value="LP" class="peer sr-only" checked />
+                <div class="px-4 py-3 rounded-lg border border-white/10 text-center peer-checked:border-violet-400 peer-checked:bg-violet-500/10 transition">LP制作</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="plan" value="HP" class="peer sr-only" />
+                <div class="px-4 py-3 rounded-lg border border-white/10 text-center peer-checked:border-violet-400 peer-checked:bg-violet-500/10 transition">HP制作</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="plan" value="consult" class="peer sr-only" />
+                <div class="px-4 py-3 rounded-lg border border-white/10 text-center peer-checked:border-violet-400 peer-checked:bg-violet-500/10 transition">相談したい</div>
+              </label>
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="label" for="f-msg">ご相談内容<span class="req">*</span></label>
+            <textarea id="f-msg" name="message" required rows="5" class="input mt-2 resize-none" placeholder="ご相談内容・現状の課題・希望納期などをお聞かせください。"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex items-start gap-3">
+            <input id="f-privacy" type="checkbox" required class="mt-1 accent-violet-500" />
+            <label for="f-privacy" class="text-sm text-white/65 leading-relaxed">
+              <a href="#" class="underline decoration-white/30 hover:text-white">プライバシーポリシー</a>に同意の上、送信します。<span class="req">*</span>
+            </label>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" id="submitBtn" class="btn-primary w-full px-6 py-4 rounded-xl font-semibold inline-flex items-center justify-center gap-2">
+              <span id="submitLabel">送信する</span>
+              <svg id="submitArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              <svg id="submitSpinner" class="hidden animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative border-t border-white/5 bg-ink-850/60">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+    <div class="grid md:grid-cols-[1.4fr,1fr,1fr,1fr] gap-10">
+      <div>
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="brand-logo relative w-9 h-9 rounded-lg overflow-hidden bg-ink-900 border border-white/10">
+            <img src="assets/logo.png" alt="Lunagle" class="absolute inset-0 w-full h-full object-cover" />
+          </span>
+          <span class="font-display font-bold tracking-tight">Lunagle <span class="text-white/60 font-medium">Web Design</span></span>
+        </a>
+        <p class="mt-5 text-sm text-white/55 leading-relaxed max-w-sm">
+          Lunagleグループのウェブ制作スタジオ。AIワークフローと洗練されたデザインで、事業の輪郭を引き出します。
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="X" class="w-9 h-9 grid place-items-center rounded-full border border-white/10 hover:border-white/30 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.5 8.57L22.5 22h-6.844l-5.36-7.01L4.16 22H.9l8.02-9.16L.5 2h7.02l4.85 6.41L18.244 2zm-1.2 18h1.86L7.07 4H5.1l11.944 16z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 grid place-items-center rounded-full border border-white/10 hover:border-white/30 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="GitHub" class="w-9 h-9 grid place-items-center rounded-full border border-white/10 hover:border-white/30 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.78.11 3.07.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display font-semibold text-sm tracking-wider text-white/40 uppercase">Services</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+          <li><a href="#pricing">LP制作</a></li>
+          <li><a href="#pricing">HP制作</a></li>
+          <li><a href="#pricing">月額保守</a></li>
+          <li><a href="#pricing">追加オプション</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-semibold text-sm tracking-wider text-white/40 uppercase">Company</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+          <li><a href="#strengths">強み</a></li>
+          <li><a href="#works">実績</a></li>
+          <li><a href="#process">制作の流れ</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display font-semibold text-sm tracking-wider text-white/40 uppercase">Contact</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/70">
+          <li>contact@lunagle.design</li>
+          <li>平日 10:00 – 19:00</li>
+          <li><a href="#contact" class="text-white underline decoration-white/30">無料相談はこちら</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="divider mt-14"></div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-white/40">
+      <div>© 2026 Lunagle Web Design. A Lunagle Group studio.</div>
+      <div class="flex items-center gap-5">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">特定商取引法に基づく表記</a>
+        <span class="font-mono">v 1.0.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+  /* ===== Data ===== */
+  const PLAN_DATA = {
+    lp: [
+      { name: 'ライト',         price: '¥49,800',  unit: '〜2,000px',  due: '最短3営業日', revision: '修正2回',     recommend: false, desc: '小さく始めるLP。シングルセクション中心。' },
+      { name: 'スタンダード',   price: '¥98,000',  unit: '〜5,000px',  due: '最短5営業日', revision: '修正2回',     recommend: true,  desc: '最もバランスの良い、定番のLP制作プラン。' },
+      { name: 'ハイクオリティ', price: '¥168,000', unit: '〜10,000px', due: '最短7営業日', revision: '修正3回',     recommend: false, desc: 'ブランド表現と訴求力を両立するハイファイLP。' },
+      { name: 'カスタム',       price: '¥248,000〜', unit: '〜15,000px', due: '要相談',       revision: '修正無制限', recommend: false, desc: 'アニメーションや特殊表現を含む大型LP。' },
+    ],
+    hp: [
+      { name: 'ライト',         price: '¥120,000', unit: '〜3ページ',  due: '最短5営業日',  revision: '修正2回',     recommend: false, desc: '名刺代わりの小規模コーポレートサイト。' },
+      { name: 'スタンダード',   price: '¥220,000', unit: '〜6ページ',  due: '最短7営業日',  revision: '修正2回',     recommend: true,  desc: '事業紹介・採用・お問い合わせまでカバー。' },
+      { name: 'ハイクオリティ', price: '¥380,000', unit: '〜10ページ', due: '最短10営業日', revision: '修正3回',     recommend: false, desc: 'ブランディングを徹底した中規模サイト。' },
+      { name: 'カスタム',       price: '¥500,000〜', unit: '11ページ〜', due: '要相談',        revision: '修正無制限', recommend: false, desc: 'CMS導入や独自要件を含む大規模サイト。' },
+    ],
+  };
+
+  const FAQ_DATA = [
+    // ── 制作について ──
+    { cat: '制作について', q: '制作期間はどれくらいですか?', a: 'LPは最短3営業日、HPは最短5営業日で初稿をお届けします。プランやご要件によって変動するため、ヒアリング時に正確なスケジュールをご提示します。' },
+    { cat: '制作について', q: '修正は何回まで対応してもらえますか?', a: 'プラン内で2〜3回まで無料で対応しています。カスタムプランは修正無制限です。プラン外の追加修正は別途お見積もりとなります。' },
+    { cat: '制作について', q: '文章や写真などの素材がなくても作れますか?', a: 'はい、大丈夫です。ライティングは標準で無料、写真撮影や有料素材の手配もオプションでお手伝いします。お持ちの情報をヒアリングで伺い、こちらで原稿のたたき台を作成しますので、文章を一から書いていただく必要はありません。' },
+    { cat: '制作について', q: 'デザインの方向性が決まっていないのですが、相談に乗ってもらえますか?', a: 'もちろんです。ヒアリングの中で、競合・参考サイト・ブランドイメージを一緒に整理し、複数の方向性案からお選びいただきます。「お任せ」でのご依頼も歓迎しています。' },
+    // ── 品質について ──
+    { cat: '品質について', q: 'AIを使うと、テンプレっぽいデザインになりませんか?', a: 'なりません。AIは作業の効率化のみに使い、デザイン判断はすべてエンジニア・デザイナーが行います。むしろ、雑務にかかる時間を圧縮することで、本質的なデザイン検討に時間を使えるようになっています。' },
+    { cat: '品質について', q: '実績がまだ少ないようですが、品質は大丈夫ですか?', a: 'Lunagle Web Designは2026年に立ち上げた新しいスタジオですが、メンバーはWeb制作の現場経験を積んだエンジニアで構成されています。ファーストクライアント特別価格にて、安心してお試しいただけるよう設計しています。' },
+    { cat: '品質について', q: '専門業種(医療・法律・建設など)にも対応できますか?', a: 'はい、業種特化の知識が必要な分野は、事前にリサーチと用語整理を行ったうえで制作します。薬事法・景表法チェックは別途オプションでも対応可能ですので、ご相談ください。' },
+    // ── 費用・契約について ──
+    { cat: '費用・契約について', q: '料金の支払いタイミングは?', a: '着手時に50%、初稿納品時に50%でお願いしています。請求書払い(銀行振込)で対応、法人の場合は締め日調整も可能です。詳細はお見積もり時にご案内します。' },
+    { cat: '費用・契約について', q: '途中でキャンセルや契約解除はできますか?', a: '制作着手前であれば全額返金、初稿納品前であれば進行分のみのご請求とさせていただきます。詳細はご契約書に明記いたしますので、安心してご検討ください。' },
+    { cat: '費用・契約について', q: '他社でも見積もりを取っているのですが、相談だけでも大丈夫ですか?', a: 'もちろん大丈夫です。むしろ複数社で比較いただくことを歓迎しています。当社のメリット・向き不向きを正直にお伝えしますので、ご判断材料としてお使いください。営業のお電話やしつこいフォローはいたしません。' },
+    // ── 運用・技術について ──
+    { cat: '運用・技術について', q: 'ドメイン・サーバーはどうすればよいですか?', a: '取得代行・設定込みで対応可能です。すでにお持ちの場合はそのままご利用いただけます。詳細はヒアリング時にご相談ください。' },
+    { cat: '運用・技術について', q: '公開後、自分でテキストや画像を編集できますか?', a: 'ご希望に応じてCMS(WordPress / microCMS / Studio等)を導入できます。標準のHTMLサイトの場合は、月額保守プラン内で軽微な修正に対応します。「自分で更新したい範囲」をヒアリング時にお伺いし、最適な構成をご提案します。' },
+    { cat: '運用・技術について', q: '多言語対応はできますか?', a: '1言語追加につき+¥30,000で対応可能です。英語・中国語・韓国語など、ご希望の言語にあわせて対応します。' },
+  ];
+
+  const OPTIONS_DATA = [
+    {
+      title: 'デバイス対応', tag: 'DEVICE',
+      icon: '<path d="M4 4h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><rect x="14" y="10" width="8" height="12" rx="1.5"/><path d="M2 18h12M16 14h4"/>',
+      items: [['PC + スマホセット','+¥20,000'],['レスポンシブ対応','+¥15,000']]
+    },
+    {
+      title: 'コーディング', tag: 'CODE',
+      icon: '<path d="M16 18l6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/>',
+      items: [['HTML / CSS 実装','+¥20,000 / デバイス'],['アニメーション実装','+¥15,000']]
+    },
+    {
+      title: '多言語対応', tag: 'I18N',
+      icon: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>',
+      items: [['1言語追加','+¥30,000 / 言語']]
+    },
+    {
+      title: 'フォーム機能', tag: 'FORM',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+      items: [['フォーム設置','+¥15,000'],['データベース保存','+¥12,000'],['reCAPTCHA','+¥8,000'],['自動返信メール','+¥5,000']]
+    },
+    {
+      title: 'SEO・マーケ', tag: 'SEO',
+      icon: '<path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-7"/><circle cx="19" cy="6" r="1.5"/>',
+      items: [['SEO基本設定','+¥20,000'],['GA4 / Search Console','+¥10,000'],['OGP設定','+¥8,000']]
+    },
+    {
+      title: 'コンテンツ制作', tag: 'CONTENT',
+      icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+      items: [['ライティング','無料', true],['写真撮影','+¥30,000〜'],['有料素材使用','+¥3,000 / 点'],['薬事法チェック','+¥20,000〜']]
+    },
+    {
+      title: '公開・運用', tag: 'DEPLOY',
+      icon: '<path d="M4.5 16.5L3 22l5.5-1.5M14 9l-7 7M21 3c-2 0-7 1-12 6-2 2-3 4-3 4l5 5s2-1 4-3c5-5 6-10 6-12z"/>',
+      items: [['ドメイン取得代行','+¥5,000'],['デプロイ作業','+¥15,000']]
+    },
+  ];
+
+  /* ===== Render Plans ===== */
+  const planGrid = document.getElementById('planGrid');
+  function renderPlans(tab) {
+    const plans = PLAN_DATA[tab];
+    planGrid.innerHTML = plans.map((p, i) => `
+      <article class="card ${p.recommend ? 'card-grad-border' : ''} relative p-6 md:p-7 reveal in" style="--delay:${i}">
+        ${p.recommend ? '<div class="absolute -top-3 left-6"><span class="badge-rec">★ おすすめ</span></div>' : ''}
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl tracking-tight">${p.name}</h3>
+          <span class="font-mono text-xs text-white/30">/ 0${i+1}</span>
+        </div>
+        <div class="mt-5 flex items-baseline gap-1">
+          <span class="font-display font-bold text-3xl ${p.recommend ? 'text-grad' : 'text-white'}">${p.price}</span>
+        </div>
+        <p class="mt-2 text-xs text-white/45">税別・買い切り</p>
+        <p class="mt-4 text-sm text-white/65 leading-relaxed">${p.desc}</p>
+        <div class="divider my-5"></div>
+        <ul class="space-y-2.5 text-sm">
+          <li class="flex items-start gap-2.5"><svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg><span class="text-white/80">${p.unit}</span></li>
+          <li class="flex items-start gap-2.5"><svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg><span class="text-white/80">${p.due}</span></li>
+          <li class="flex items-start gap-2.5"><svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round"><path d="M5 12l4 4L19 6"/></svg><span class="text-white/80">${p.revision}</span></li>
+        </ul>
+        <a href="#contact" class="mt-6 block text-center ${p.recommend ? 'btn-primary' : 'btn-ghost'} px-4 py-3 rounded-lg font-semibold text-sm">このプランで相談する</a>
+      </article>
+    `).join('');
+  }
+
+  /* ===== Tabs ===== */
+  const tabs = document.querySelectorAll('#tabs .tab-btn');
+  const indicator = document.getElementById('tabIndicator');
+  function setTab(tab) {
+    tabs.forEach(b => {
+      const active = b.dataset.tab === tab;
+      b.style.color = active ? '#fff' : 'rgba(255,255,255,0.55)';
+      if (active) {
+        const r = b.getBoundingClientRect();
+        const pr = b.parentElement.getBoundingClientRect();
+        indicator.style.transform = `translateX(${r.left - pr.left - 4}px)`;
+        indicator.style.width = `${r.width}px`;
+      }
+    });
+    renderPlans(tab);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+  /* ===== FAQ ===== */
+  const faqList = document.getElementById('faqList');
+  // Group FAQ by category and render with category headers
+  const faqGrouped = FAQ_DATA.reduce((acc, f) => {
+    (acc[f.cat] = acc[f.cat] || []).push(f);
+    return acc;
+  }, {});
+  let faqHtml = '';
+  let faqGroupIdx = 0;
+  for (const [cat, items] of Object.entries(faqGrouped)) {
+    const isFirst = faqGroupIdx === 0;
+    faqHtml += `
+      <div class="reveal ${isFirst ? '' : 'mt-12'}">
+        <div class="flex items-center gap-3 mb-4 pl-1">
+          <span class="font-mono text-[11px] text-white/40 tracking-[0.18em]">0${faqGroupIdx + 1}</span>
+          <span class="w-6 h-px bg-white/15"></span>
+          <span class="font-display font-semibold text-sm tracking-wide text-white/75">${cat}</span>
+        </div>
+        <div class="space-y-2.5">
+          ${items.map((f, i) => `
+            <details class="reveal card overflow-hidden" data-delay="${i % 3}">
+              <summary class="px-6 py-5 flex items-start justify-between gap-6">
+                <div class="flex items-start gap-4">
+                  <span class="font-display font-semibold text-violet-300/80 mt-0.5">Q.</span>
+                  <span class="font-display font-semibold text-base md:text-[17px] leading-snug">${f.q}</span>
+                </div>
+                <span class="acc-icon shrink-0 w-8 h-8 grid place-items-center rounded-full border border-white/10 text-white/60">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <div class="acc-body px-6 pb-6 pl-[52px] text-sm md:text-[15px] text-white/70 leading-[1.85]">${f.a}</div>
+            </details>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    faqGroupIdx++;
+  }
+  faqList.innerHTML = faqHtml;
+
+  /* ===== Options ===== */
+  const optionsList = document.getElementById('optionsList');
+  optionsList.innerHTML = OPTIONS_DATA.map((o, i) => `
+    <article class="reveal card card-grad-border p-7 flex flex-col" data-delay="${i % 4}">
+      <header class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 grid place-items-center rounded-xl bg-gradient-to-br from-violet-500/15 to-blue-500/10 border border-white/10 shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7B9FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${o.icon}</svg>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] text-white/35 tracking-[0.2em]">${o.tag} / 0${i+1}</div>
+            <h4 class="mt-0.5 font-display font-semibold text-lg tracking-tight">${o.title}</h4>
+          </div>
+        </div>
+        <span class="font-mono text-[10px] text-white/30 mt-1">${o.items.length} item${o.items.length>1?'s':''}</span>
+      </header>
+      <div class="divider my-5"></div>
+      <ul class="space-y-3 text-sm flex-1">
+        ${o.items.map(([k,v,free]) => `
+          <li class="flex items-center justify-between gap-4 group">
+            <span class="text-white/75 flex items-center gap-2">
+              <svg class="text-white/25 group-hover:text-violet-300 transition" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              ${k}
+            </span>
+            <span class="font-mono text-[12px] ${free ? 'text-emerald-300' : 'text-white/85'} whitespace-nowrap">${v}</span>
+          </li>`).join('')}
+      </ul>
+    </article>
+  `).join('');
+
+  /* ===== Intersection Observer reveal ===== */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -80px 0px', threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ===== Mobile menu ===== */
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  /* ===== Form config — fill in your credentials ===== */
+  const SLACK_WEBHOOK_URL   = ''; // Slack通知はサーバーサイドで実装（後日）
+  const EMAILJS_PUBLIC_KEY  = '9ev2vSqjcMCmJdCwr';
+  const EMAILJS_SERVICE_ID  = 'service_7r56yvd';
+  const EMAILJS_TEMPLATE_ID = 'template_cy6e4wt';
+
+  if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  /* ===== Contact form ===== */
+  const form = document.getElementById('contactForm');
+  const toast = document.getElementById('toast');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitLabel = document.getElementById('submitLabel');
+  const submitArrow = document.getElementById('submitArrow');
+  const submitSpinner = document.getElementById('submitSpinner');
+
+  function showToast(msg, isError = false) {
+    toast.textContent = msg;
+    toast.style.borderColor = isError ? 'rgba(244,63,94,0.5)' : 'rgba(139,92,246,0.4)';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    submitBtn.style.opacity = on ? '0.7' : '';
+    submitLabel.textContent = on ? '送信中...' : '送信する';
+    submitArrow.classList.toggle('hidden', on);
+    submitSpinner.classList.toggle('hidden', !on);
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Validate required fields
+    let ok = true;
+    ['f-name', 'f-email', 'f-msg', 'f-privacy'].forEach(id => {
+      const el = document.getElementById(id);
+      const valid = el.type === 'checkbox' ? el.checked : el.value.trim().length > 0;
+      el.classList.toggle('!border-pink-500/60', !valid);
+      if (!valid) ok = false;
+    });
+    if (!ok) return;
+
+    const name    = document.getElementById('f-name').value.trim();
+    const company = document.getElementById('f-company').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const tel     = document.getElementById('f-tel').value.trim();
+    const plan    = document.querySelector('input[name="plan"]:checked')?.value || 'LP';
+    const message = document.getElementById('f-msg').value.trim();
+    const planLabel = { LP: 'LP制作', HP: 'HP制作', consult: '相談したい' }[plan] || plan;
+
+    setLoading(true);
+    const errors = [];
+
+    // ── Slack notification ──
+    if (SLACK_WEBHOOK_URL && !SLACK_WEBHOOK_URL.startsWith('YOUR_')) {
+      try {
+        await fetch(SLACK_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            blocks: [
+              { type: 'header', text: { type: 'plain_text', text: '📩 新規お問い合わせ — Lunagle Web Design', emoji: true } },
+              { type: 'section', fields: [
+                { type: 'mrkdwn', text: `*お名前*\n${name}` },
+                { type: 'mrkdwn', text: `*会社名*\n${company || '—'}` },
+                { type: 'mrkdwn', text: `*メール*\n${email}` },
+                { type: 'mrkdwn', text: `*電話番号*\n${tel || '—'}` },
+                { type: 'mrkdwn', text: `*プラン*\n${planLabel}` },
+              ] },
+              { type: 'section', text: { type: 'mrkdwn', text: `*ご相談内容*\n${message}` } },
+              { type: 'divider' },
+              { type: 'context', elements: [{ type: 'mrkdwn', text: `送信日時: ${new Date().toLocaleString('ja-JP')}` }] },
+            ]
+          }),
+        });
+      } catch (err) {
+        errors.push('Slack');
+      }
+    }
+
+    // ── EmailJS auto-reply ──
+    if (typeof emailjs !== 'undefined' &&
+        EMAILJS_SERVICE_ID && !EMAILJS_SERVICE_ID.startsWith('YOUR_') &&
+        EMAILJS_TEMPLATE_ID && !EMAILJS_TEMPLATE_ID.startsWith('YOUR_')) {
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_name:      name,
+          to_email:     email,
+          user_company: company || '—',
+          user_tel:     tel     || '—',
+          user_plan:    planLabel,
+          user_message: message,
+          reply_to:     'contact@lunagle.design',
+        });
+      } catch (err) {
+        errors.push('EmailJS');
+      }
+    }
+
+    setLoading(false);
+
+    if (errors.length === 0) {
+      showToast('送信しました。24時間以内にご返信いたします。');
+      form.reset();
+    } else {
+      showToast('送信に失敗しました。contact@lunagle.design まで直接ご連絡ください。', true);
+    }
+  });
+
+  /* ===== Init ===== */
+  window.addEventListener('load', () => setTab('lp'));
+  window.addEventListener('resize', () => setTab(document.querySelector('#tabs .tab-btn[style*="rgb(255, 255, 255)"]')?.dataset.tab || 'lp'));
+</script>
+
+
+<script>
+(function(){
+  const section = document.getElementById('overture');
+  if (!section) return;
+  const beats = section.querySelectorAll('.beat');
+  const dots = section.querySelectorAll('.beat-dot');
+  const bar = document.getElementById('overtureBar');
+  const label = document.getElementById('overtureChapterLabel');
+  const N = beats.length;
+  let current = 0;
+  let ticking = false;
+
+  function update() {
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = section.offsetHeight - vh;
+    const scrolled = Math.max(0, Math.min(total, -rect.top));
+    const progress = total > 0 ? scrolled / total : 0;
+    if (bar) bar.style.width = (progress * 100) + '%';
+    let idx = Math.min(N - 1, Math.floor(progress * N * 0.999));
+    // bias forward slightly so each beat gets equal scroll budget
+    if (idx !== current) {
+      current = idx;
+      beats.forEach((b, i) => b.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      if (label) {
+        const labels = ['CHAPTER 01 / 04 — IS YOUR WEBSITE WORKING?', 'CHAPTER 02 / 04 — TO CHANGE THE INDUSTRY', 'CHAPTER 03 / 04 — OUR UNFAIR ADVANTAGE', 'FINAL / 04 — IT STARTS IN 3 DAYS'];
+        label.textContent = labels[idx] || '';
+      }
+    }
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  // Initial chapter label
+  if (label) label.textContent = 'CHAPTER 01 / 04 — IS YOUR WEBSITE WORKING?';
+  update();
+})();
+</script>
+
+</body>
+</html>
